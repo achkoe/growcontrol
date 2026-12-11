@@ -37,7 +37,7 @@ FIGURETEMPLATE = """
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("directory", choices=["01", "02"])
+    parser.add_argument("directory", choices=["01", "02", "03"])
     args = parser.parse_args()
     os.chdir(pathlib.Path(__file__).parent.joinpath(args.directory))
     # read all IMG*.jpg in folder images
