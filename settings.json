@@ -60,7 +60,7 @@
         "max": 100
     },
     "temperature_high_level": {
-        "value": "24",
+        "value": "23",
         "title": "Temperature High Level",
         "type": "number",
         "unit": "\u00b0C",
@@ -68,7 +68,7 @@
         "max": 100
     },
     "temperature_low_level": {
-        "value": "18",
+        "value": "20",
         "title": "Temperature Low Level",
         "type": "number",
         "unit": "\u00b0C",
@@ -95,22 +95,22 @@
         "type": "time",
         "ontime": {
             "title": "Pump 1 On Time",
-            "value": "*-*-* 07:15:00"
+            "value": "*-*-* 15:21:00"
         },
         "offtime": {
             "title": "Pump 1 Off Time",
-            "value": "*-*-* 07:16:00"
+            "value": "*-*-* 15:21:30"
         }
     },
     "pump2": {
         "type": "time",
         "ontime": {
             "title": "Pump 2 On Time",
-            "value": "*-*-* 07:10:00"
+            "value": "*-*-* 07:15:00"
         },
         "offtime": {
             "title": "Pump 2 Off Time",
-            "value": "*-*-* 07:11:00"
+            "value": "*-*-* 07:15:30"
         }
     }
 }
