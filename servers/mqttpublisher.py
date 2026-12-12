@@ -1,7 +1,7 @@
 import time
 import argparse
 import xmlrpc.client
-import pprint
+import json
 import os
 import logging
 import paho.mqtt.client as mqtt
@@ -27,19 +27,18 @@ def main(interval):
     mqttc.connect(address, 1883)
     mqttc.loop_start()
     while True:
-        for proxy in (sensors_proxy, actors_proxy):
-            try:
-                received = proxy.get()
-                for key in received:
-                    if key == "moisture":
-                        for index, value in enumerate(received[key], 1):
-                            LOGGER.debug(f"growcontrol/{key}-{index} -> {value}")
-                            mqttc.publish(f"growcontrol/{key}{index}", value)
-                    else:
-                        LOGGER.debug(f"growcontrol/{key} -> {received[key]!r}")
-                        mqttc.publish(f"growcontrol/{key}", received[key])
-            except Exception as e:
-                print(f"{proxy}: {e}")
+        mmap = dict()
+        try:
+            mmap.update(sensors_proxy.get())
+            mmap.update(actors_proxy.get())
+        except Exception as e:
+            print(f"Exception: {e}")
+            continue
+        
+        mmap["temperature"] = format(mmap["temperature"], ".1f")
+        mmap["humidity"] = format(mmap["humidity"], ".1f")
+
+        mqttc.publish(f"growcontrol", json.dumps(mmap))
         time.sleep(interval)
     mqttc.loop_stop()
 
