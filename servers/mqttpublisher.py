@@ -37,8 +37,9 @@ def main(interval):
         
         mmap["temperature"] = format(mmap["temperature"], ".1f")
         mmap["humidity"] = format(mmap["humidity"], ".1f")
-
-        mqttc.publish(f"growcontrol", json.dumps(mmap))
+        message = json.dumps(mmap)
+        LOGGER.debug(message)
+        mqttc.publish(f"growcontrol", message)
         time.sleep(interval)
     mqttc.loop_stop()
 
